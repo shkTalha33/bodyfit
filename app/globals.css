@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+:root {
+  /* Body Fit — aligned with landing (dark + #F41E1E) */
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --surface: #121212;
+  --surface-soft: #1a1a1a;
+  --surface-muted: #262626;
+  --surface-strong: #2e2e2e;
+  --border: #333333;
+  --accent: #f41e1e;
+  --accent-soft: rgba(244, 30, 30, 0.14);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.surface-soft {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.panel-heading {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: #a3a3a3;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(8px, -14px, 0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(-4px, -26px, 0);
+    opacity: 0.1;
+  }
+}
+
+.particle-dot {
+  animation-name: drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
